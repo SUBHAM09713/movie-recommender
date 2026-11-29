@@ -21,14 +21,19 @@ A random train/test split would let a model "see the future". Instead, each user
 
 | Metric | Meaning |
 |---|---|
-| | Popularity | 0.051 | 0.039 | 0.8% | 2.05 |
-| Content-based | 0.010 | 0.008 | 19.6% | 6.13 |
-| Item-based CF | 0.059 | 0.053 | 10.3% | 3.44 |
-| Matrix factorization (SVD) | 0.083 | 0.075 | 6.2% | 2.35 | | Of the 10 recommendations, how many were later liked |
+| Precision@10 | Of the 10 recommendations, how many were later liked |
 | Recall@10 | Of the movies later liked, how many were recommended |
 | Coverage | Share of the catalogue recommended to at least one user |
 | Novelty | How un-obvious the recommendations are (higher = less mainstream) |
 
+Results on MovieLens latest-small (610 users, last 20% of each user's ratings held out):
+
+| Model | Precision@10 | Recall@10 | Coverage | Novelty |
+|---|---|---|---|---|
+| Popularity | 0.051 | 0.039 | 0.8% | 2.05 |
+| Content-based | 0.010 | 0.008 | 19.6% | 6.13 |
+| Item-based CF | 0.059 | 0.053 | 10.3% | 3.44 |
+| Matrix factorization (SVD) | 0.083 | 0.075 | 6.2% | 2.35 |
 
 ## Run it
 
