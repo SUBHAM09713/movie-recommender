@@ -2,8 +2,10 @@
 ~100k ratings (0.5-5 stars) by ~600 users on ~9.7k movies."""
 
 import io
+import ssl
 import zipfile
 from pathlib import Path
+from urllib.error import URLError
 from urllib.request import urlopen
 
 import pandas as pd
@@ -12,15 +14,42 @@ URL = "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip"
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
+def _ssl_context():
+    """Use certifi's CA bundle if available. Some Windows Python installs
+    can't find the system certificates and fail with CERTIFICATE_VERIFY_FAILED."""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
+
+
+def _extract(zip_bytes: bytes) -> None:
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
+        for name in zf.namelist():
+            if name.endswith(".csv"):
+                (DATA_DIR / Path(name).name).write_bytes(zf.read(name))
+
+
 def download(force: bool = False) -> None:
     if not force and (DATA_DIR / "ratings.csv").exists():
         return
-    print(f"Downloading {URL} ...")
     DATA_DIR.mkdir(exist_ok=True)
-    with urlopen(URL, timeout=60) as r, zipfile.ZipFile(io.BytesIO(r.read())) as zf:
-        for name in zf.namelist():
-            if name.endswith((".csv",)):
-                (DATA_DIR / Path(name).name).write_bytes(zf.read(name))
+    manual = DATA_DIR / "ml-latest-small.zip"
+    if manual.exists():      # downloaded by hand in the browser
+        print(f"Using {manual}")
+        _extract(manual.read_bytes())
+        return
+    print(f"Downloading {URL} ...")
+    try:
+        with urlopen(URL, timeout=60, context=_ssl_context()) as r:
+            _extract(r.read())
+    except URLError as e:
+        raise SystemExit(
+            f"Download failed ({e.reason}).\n"
+            f"Download it in your browser instead: {URL}\n"
+            f"and save the zip as {manual}, then run this again."
+        ) from e
 
 
 def load() -> tuple[pd.DataFrame, pd.DataFrame]:
