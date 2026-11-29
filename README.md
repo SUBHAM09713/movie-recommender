@@ -1,5 +1,14 @@
 # 🎬 Movie Recommender
 
+[![tests](https://github.com/SUBHAM09713/movie-recommender/actions/workflows/tests.yml/badge.svg)](https://github.com/SUBHAM09713/movie-recommender/actions/workflows/tests.yml)
+
+> **Highlights**
+> - Implemented and compared **4 recommenders**: popularity, content-based, item-based collaborative filtering, matrix factorization (SVD)
+> - SVD reaches **precision@10 = 0.083, 60% better than the popularity baseline**, while popularity covers only 0.8% of the catalogue
+> - Realistic **time-based evaluation** (train on the past, predict the future) with precision, recall, coverage and novelty
+>
+> **Tech:** Python · pandas · SciPy · scikit-learn · Streamlit · pytest
+
 Rate a few movies you've watched and get personalised suggestions from **four different recommendation algorithms**, from a simple popularity baseline to matrix factorisation, all compared with a fair, time-based offline evaluation.
 
 Built with Python, pandas, scikit-learn, SciPy and Streamlit on [MovieLens latest-small](https://grouplens.org/datasets/movielens/) (~100k ratings, ~600 users, ~9.7k movies).
