@@ -46,7 +46,15 @@ def test_temporal_split_keeps_order(data):
 @pytest.mark.parametrize("cls", [ContentBased, ItemCF, MatrixFactorization])
 def test_action_fan_gets_action_movies(cls, data):
     ratings, movies = data
-    model = cls().fit(ratings, movies) if cls is not ItemCF else cls().fit(ratings, movies, min_ratings=3)
+    if cls is ItemCF:
+        model = cls().fit(ratings, movies, min_ratings=3)
+    elif cls is MatrixFactorization:
+        # The toy data has 2 taste groups and only 40 movies. With k close to the
+        # number of movies, SVD would just reproduce the rating matrix instead of
+        # learning the groups, so use k=2 here (the real data uses k=40 of ~9k movies).
+        model = cls(k=2).fit(ratings, movies)
+    else:
+        model = cls().fit(ratings, movies)
     liked = {1: 5.0, 2: 4.5, 3: 5.0, 25: 1.0}
     recs = model.recommend(liked, n=5)
     assert len(recs) == 5 and not set(recs) & set(liked)
