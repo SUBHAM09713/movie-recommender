@@ -13,6 +13,10 @@ Rate a few movies you've watched and get personalised suggestions from **four di
 
 Built with Python, pandas, scikit-learn, SciPy and Streamlit on [MovieLens latest-small](https://grouplens.org/datasets/movielens/) (~100k ratings, ~600 users, ~9.7k movies).
 
+![Demo: SVD recommendations for a Toy Story, Finding Nemo and Shrek fan](assets/demo.jpg)
+
+*Rate a few movies, then compare what each algorithm suggests. Here SVD recommends The Lion King, The Incredibles and Monsters, Inc.*
+
 ## The four models
 
 | Model | Idea | Strength | Weakness |
